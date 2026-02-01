@@ -1,0 +1,798 @@
+<!-- AI Interview Chatbot - Modified for FastAPI -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Case Study Interview - MySkillProfile</title>
+    <link rel="icon" href="/static/images/logo.png" type="image/x-icon">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Roboto:wght@300;400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="/static/css/bot_styles.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            font-family: 'Lato', 'Roboto', sans-serif;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1a1a4e 0%, #2d2d8a 50%, #4a4aff 100%);
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .header .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .header .title {
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .logout-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logout-btn:hover {
+            background: #c0392b;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 32px;
+        }
+
+        .info-container,
+        .select-container {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 20px rgba(26, 26, 78, 0.08);
+        }
+
+        .info-container h2 {
+            color: #1a1a4e;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .info-para {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .select-container h4 {
+            color: #1a1a4e;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .radio-option {
+            padding: 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .radio-option:hover {
+            border-color: #4a4aff;
+        }
+
+        .radio-option.selected {
+            border-color: #4a4aff;
+            background: #f0f4ff;
+        }
+
+        .radio-option input {
+            margin-right: 12px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #1a1a4e 0%, #4a4aff 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(74, 74, 255, 0.4);
+        }
+
+        .btn-success {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .action-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .toggle-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 50px;
+            height: 26px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: #ccc;
+            border-radius: 26px;
+            transition: 0.4s;
+        }
+
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 20px;
+            width: 20px;
+            left: 3px;
+            bottom: 3px;
+            background: white;
+            border-radius: 50%;
+            transition: 0.4s;
+        }
+
+        input:checked+.toggle-slider {
+            background: #4a4aff;
+        }
+
+        input:checked+.toggle-slider:before {
+            transform: translateX(24px);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .chat-interface {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 20px rgba(26, 26, 78, 0.08);
+        }
+
+        .question-header {
+            background: linear-gradient(135deg, #1a1a4e 0%, #4a4aff 100%);
+            color: white;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+        }
+
+        #chat-box {
+            min-height: 120px;
+            padding: 16px;
+            background: #f8f9fb;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        textarea.form-control {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            resize: vertical;
+            font-size: 14px;
+        }
+
+        textarea.form-control:focus {
+            border-color: #4a4aff;
+            outline: none;
+        }
+
+        .button-container {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+            margin-top: 16px;
+        }
+
+        .processing-spinner {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #4a4aff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .spinner-text {
+            color: white;
+            margin-top: 16px;
+        }
+
+        .confirmmodal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .confirmmodal-content {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .confirmmodal-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .btn-cancel {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-confirm {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .thank-you-content {
+            text-align: center;
+            padding: 48px;
+        }
+
+        .thank-you-content h2 {
+            color: #4CAF50;
+            font-size: 32px;
+            margin-bottom: 24px;
+        }
+
+        .reading-modal {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        #timer {
+            background: #e74c3c;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body style="background: linear-gradient(135deg, #F8F9FB 0%, #EEF2FF 50%, #F8F9FB 100%); min-height: 100vh; margin: 0;">
+    <div id="toast-notification" class="toast-notification"></div>
+
+    <!-- Header -->
+    <div class="header">
+        <div class="logo">
+            <div class="logo-icon">M</div>
+            <span class="title">Welcome! Let's Start with the Assessment</span>
+        </div>
+        <button class="logout-btn" onclick="showLogoutModal()">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+    </div>
+
+    <!-- Logout Modal -->
+    <div id="logoutModal" class="confirmmodal">
+        <div class="confirmmodal-content">
+            <h3>⚠️ Confirm Logout</h3>
+            <p>Are you sure you want to logout? Any unsaved progress may be lost.</p>
+            <div class="confirmmodal-buttons">
+                <button class="btn btn-cancel" onclick="hideLogoutModal()">Cancel</button>
+                <button class="btn btn-confirm" onclick="confirmLogout()">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container" id="container">
+        <!-- Instructions -->
+        <div id="info-container" class="info-container">
+            <h2>Instructions</h2>
+            <p class="info-para">You will see a list of case studies to choose from. Each case study will show a quick
+                summary and the assessment objectives.</p>
+            <p class="info-para">Once you select a case study that is more suitable for your line of business or
+                interest area, you will get time to read the case study.</p>
+            <p class="info-para">Once you are ready you can start the interview with AI, where you will be presented
+                with a series of questions in a progressive manner.</p>
+            <p class="info-para">After you submit your responses, you will get a full report with scores on your
+                competency levels.</p>
+        </div>
+
+        <!-- Case Study Selection -->
+        <div id="select-container" class="select-container">
+            <h4>Select a Case Study</h4>
+            <div class="form-group mb-3">
+                <label for="industry-filter">Select Industry Type:</label>
+                <select id="industry-filter" class="form-control"
+                    style="padding: 8px; border-radius: 8px; border: 2px solid #e0e0e0; margin-top: 8px;">
+                    <option value="all">All Industries</option>
+                </select>
+            </div>
+
+            <div id="case-study-options" class="radio-group"></div>
+
+            <div class="action-row">
+                <div class="toggle-container">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="open-book-toggle">
+                        <span class="toggle-slider"></span>
+                    </label>
+                    <span>Open Book Assessment</span>
+                </div>
+                <button type="button" id="next-btn" class="btn btn-primary">Start Assessment</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reading Modal -->
+    <div id="reading-modal" class="container hidden">
+        <div class="reading-modal">
+            <div class="modal-header">
+                <h3>Read the Case Study</h3>
+                <p id="timer">30:00</p>
+            </div>
+            <div id="case-content" style="line-height: 1.8; color: #333;"></div>
+            <div style="margin-top: 24px; text-align: center;">
+                <button id="skip-reading" class="btn btn-primary">Skip Reading & Start Interview</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat Interface -->
+    <div id="chat-interface" class="container hidden">
+        <div class="chat-interface">
+            <div class="question-header">
+                <span id="question-number">Question 1/10</span>
+            </div>
+            <div id="chat-box">Loading question...</div>
+            <div class="textarea-container">
+                <textarea id="answer" class="form-control" rows="6" placeholder="Enter Your Answer" maxlength="5000"
+                    required></textarea>
+            </div>
+            <div class="button-container">
+                <button id="back-btn" class="btn btn-secondary">Back</button>
+                <button id="next-answer" class="btn btn-success">Next</button>
+                <button id="submit-interview" class="btn btn-primary hidden">Submit Interview</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Feedback Container -->
+    <div id="feedback-container" class="container hidden">
+        <div class="chat-interface">
+            <h2 style="color: #1a1a4e; margin-bottom: 16px;">Provide Your Feedback</h2>
+            <p style="color: #666; margin-bottom: 24px;">Please share any feedback about the case study or the AI
+                interview process.</p>
+            <textarea id="feedback-text" class="form-control" rows="6"
+                placeholder="Type your feedback here..."></textarea>
+            <div class="button-container">
+                <button id="submit-feedback" class="btn btn-primary">End Interview</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Thank You Page -->
+    <div id="thank-you-page" class="container hidden">
+        <div class="chat-interface thank-you-content">
+            <h2>🎉 Thank You!</h2>
+            <p>Your responses have been submitted successfully.</p>
+            <p>You will receive your assessment results shortly.</p>
+            <p>Thank you for participating in our AI interview process.</p>
+            <button onclick="window.close()" class="btn btn-primary" style="margin-top: 24px;">Close Window</button>
+        </div>
+    </div>
+
+    <!-- Processing Spinner -->
+    <div id="processing-spinner" class="processing-spinner hidden">
+        <div style="text-align: center;">
+            <div class="spinner"></div>
+            <div class="spinner-text">Processing...</div>
+        </div>
+    </div>
+
+    <script>
+        // Get user from URL params
+        const urlParams = new URLSearchParams(window.location.search);
+        const currentUser = urlParams.get('user') || 'employee@example.com';
+        const userName = urlParams.get('name') || 'Test User';
+
+        let selectedCaseStudy = null;
+        let questionCount = 0;
+        let responses = [];
+        let readingTime = 30;
+        let timerInterval = null;
+
+        // Show/Hide functions
+        function showLogoutModal() {
+            document.getElementById('logoutModal').style.display = 'flex';
+        }
+
+        function hideLogoutModal() {
+            document.getElementById('logoutModal').style.display = 'none';
+        }
+
+        function confirmLogout() {
+            window.close();
+        }
+
+        function showSpinner() {
+            document.getElementById('processing-spinner').classList.remove('hidden');
+        }
+
+        function hideSpinner() {
+            document.getElementById('processing-spinner').classList.add('hidden');
+        }
+
+        // Load case studies on page load
+        document.addEventListener('DOMContentLoaded', async function () {
+            await loadCaseStudies();
+        });
+
+        async function loadCaseStudies() {
+            try {
+                const response = await fetch(`/chatbot/get_case_studies?user=${encodeURIComponent(currentUser)}`);
+                const data = await response.json();
+
+                const optionsContainer = document.getElementById('case-study-options');
+                const industryFilter = document.getElementById('industry-filter');
+
+                // Populate industry filter
+                if (data.industries) {
+                    data.industries.forEach(industry => {
+                        const option = document.createElement('option');
+                        option.value = industry;
+                        option.textContent = industry;
+                        industryFilter.appendChild(option);
+                    });
+                }
+
+                // Populate case studies
+                if (data.case_studies && data.case_studies.length > 0) {
+                    data.case_studies.forEach((study, index) => {
+                        const div = document.createElement('div');
+                        div.className = 'radio-option';
+                        div.dataset.industry = study.Industry;
+                        div.dataset.filename = study.Filename;
+                        div.dataset.readingTime = study.Case_Study_Reading_Time || 30;
+                        div.innerHTML = `
+                            <input type="radio" name="case-study" id="cs-${index}" value="${study.Filename}">
+                            <label for="cs-${index}">
+                                <strong>${study.Title}</strong>
+                                <br><small style="color: #666;">Industry: ${study.Industry}</small>
+                            </label>
+                        `;
+                        div.onclick = function () {
+                            document.querySelectorAll('.radio-option').forEach(opt => opt.classList.remove('selected'));
+                            div.classList.add('selected');
+                            div.querySelector('input').checked = true;
+                            selectedCaseStudy = study.Filename;
+                            readingTime = parseInt(study.Case_Study_Reading_Time) || 30;
+                        };
+                        optionsContainer.appendChild(div);
+                    });
+                } else {
+                    optionsContainer.innerHTML = '<p style="color: #666;">No case studies available. Please contact support.</p>';
+                }
+
+                // Industry filter change handler
+                industryFilter.addEventListener('change', function () {
+                    const selected = this.value;
+                    document.querySelectorAll('.radio-option').forEach(opt => {
+                        if (selected === 'all' || opt.dataset.industry === selected) {
+                            opt.style.display = 'block';
+                        } else {
+                            opt.style.display = 'none';
+                        }
+                    });
+                });
+
+            } catch (error) {
+                console.error('Error loading case studies:', error);
+                document.getElementById('case-study-options').innerHTML =
+                    '<p style="color: #e74c3c;">Error loading case studies. Please refresh the page.</p>';
+            }
+        }
+
+        // Start button handler
+        document.getElementById('next-btn').addEventListener('click', async function () {
+            if (!selectedCaseStudy) {
+                alert('Please select a case study');
+                return;
+            }
+
+            showSpinner();
+            const openBook = document.getElementById('open-book-toggle').checked;
+
+            try {
+                // Start interview
+                await fetch(`/chatbot/start_interview?user=${encodeURIComponent(currentUser)}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ case_study: selectedCaseStudy, open_book: openBook })
+                });
+
+                // Load case study content
+                const contentResponse = await fetch(`/chatbot/get_case_study?user=${encodeURIComponent(currentUser)}`);
+                const contentData = await contentResponse.json();
+
+                document.getElementById('case-content').innerHTML =
+                    `<pre style="white-space: pre-wrap; font-family: inherit;">${contentData.content || 'Case study content not available.'}</pre>`;
+
+                // Show reading modal
+                document.getElementById('container').classList.add('hidden');
+                document.getElementById('reading-modal').classList.remove('hidden');
+
+                // Start timer
+                startTimer(readingTime * 60);
+
+            } catch (error) {
+                console.error('Error starting interview:', error);
+                alert('Error starting interview. Please try again.');
+            } finally {
+                hideSpinner();
+            }
+        });
+
+        // Timer function
+        function startTimer(seconds) {
+            let remaining = seconds;
+            const timerEl = document.getElementById('timer');
+
+            timerInterval = setInterval(() => {
+                const mins = Math.floor(remaining / 60);
+                const secs = remaining % 60;
+                timerEl.textContent = `${mins}:${secs.toString().padStart(2, '0')}`;
+
+                if (remaining <= 0) {
+                    clearInterval(timerInterval);
+                    startInterviewQuestions();
+                }
+                remaining--;
+            }, 1000);
+        }
+
+        // Skip reading button
+        document.getElementById('skip-reading').addEventListener('click', function () {
+            if (timerInterval) clearInterval(timerInterval);
+            startInterviewQuestions();
+        });
+
+        // Start interview questions
+        async function startInterviewQuestions() {
+            document.getElementById('reading-modal').classList.add('hidden');
+            document.getElementById('chat-interface').classList.remove('hidden');
+            questionCount = 0;
+            await loadNextQuestion();
+        }
+
+        // Load next question
+        async function loadNextQuestion() {
+            showSpinner();
+            try {
+                const response = await fetch(`/chatbot/get_question?user=${encodeURIComponent(currentUser)}`);
+                const data = await response.json();
+
+                if (data.message === 'Interview completed!') {
+                    showFeedback();
+                    return;
+                }
+
+                questionCount = data.question_number || questionCount + 1;
+                document.getElementById('question-number').textContent = `Question ${questionCount}/10`;
+                document.getElementById('chat-box').textContent = data.question || 'Question not available';
+                document.getElementById('answer').value = '';
+
+                // Show/hide submit button on last question
+                if (questionCount >= 10) {
+                    document.getElementById('next-answer').classList.add('hidden');
+                    document.getElementById('submit-interview').classList.remove('hidden');
+                }
+
+            } catch (error) {
+                console.error('Error loading question:', error);
+                document.getElementById('chat-box').textContent = 'Error loading question. Please try again.';
+            } finally {
+                hideSpinner();
+            }
+        }
+
+        // Next answer button
+        document.getElementById('next-answer').addEventListener('click', submitAnswer);
+        document.getElementById('submit-interview').addEventListener('click', submitAnswer);
+
+        async function submitAnswer() {
+            const answer = document.getElementById('answer').value.trim();
+            if (!answer) {
+                alert('Please enter your answer');
+                return;
+            }
+
+            showSpinner();
+            try {
+                // Store response
+                responses.push({
+                    question_number: questionCount,
+                    question: document.getElementById('chat-box').textContent,
+                    answer: answer
+                });
+
+                // Submit to backend
+                await fetch(`/chatbot/submit_answer?user=${encodeURIComponent(currentUser)}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ answer: answer })
+                });
+
+                // Load next question or show feedback
+                if (questionCount >= 10) {
+                    showFeedback();
+                } else {
+                    await loadNextQuestion();
+                }
+
+            } catch (error) {
+                console.error('Error submitting answer:', error);
+                alert('Error submitting answer. Please try again.');
+            } finally {
+                hideSpinner();
+            }
+        }
+
+        // Back button
+        document.getElementById('back-btn').addEventListener('click', function () {
+            if (questionCount > 1) {
+                // Can't go back in this simplified version
+                alert('You cannot go back to previous questions.');
+            }
+        });
+
+        // Show feedback form
+        function showFeedback() {
+            document.getElementById('chat-interface').classList.add('hidden');
+            document.getElementById('feedback-container').classList.remove('hidden');
+        }
+
+        // Submit feedback
+        document.getElementById('submit-feedback').addEventListener('click', async function () {
+            showSpinner();
+            const feedback = document.getElementById('feedback-text').value;
+
+            try {
+                await fetch(`/chatbot/save_results?user=${encodeURIComponent(currentUser)}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ responses: responses, feedback: feedback })
+                });
+
+                document.getElementById('feedback-container').classList.add('hidden');
+                document.getElementById('thank-you-page').classList.remove('hidden');
+
+            } catch (error) {
+                console.error('Error saving results:', error);
+                alert('Error saving results. Please try again.');
+            } finally {
+                hideSpinner();
+            }
+        });
+    </script>
+</body>
+
+</html>
