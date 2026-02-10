@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Interview API Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            cursor: pointer;
+            background: #4f46e5;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+        button:hover {
+            background: #4338ca;
+        }
+        .result {
+            margin-top: 10px;
+            padding: 15px;
+            background: #f3f4f6;
+            border-radius: 5px;
+            white-space: pre-wrap;
+            font-family: monospace;
+        }
+        .error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        .success {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        input {
+            padding: 8px;
+            margin: 5px;
+            width: 300px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Interview API Test Page</h1>
+    
+    <div class="test-section">
+        <h2>1. Test API Connection</h2>
+        <button onclick="testConnection()">Test Connection</button>
+        <div id="connectionResult" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>2. Test Start Interview</h2>
+        <input type="text" id="username" placeholder="Enter username" value="testuser">
+        <button onclick="testStartInterview()">Start Interview</button>
+        <div id="startResult" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>3. Check Browser Console</h2>
+        <p>Press F12 to open Developer Tools and check the Console tab for detailed logs.</p>
+    </div>
+
+    <script>
+        const API_BASE_URL = window.location.origin;
+
+        async function testConnection() {
+            const resultDiv = document.getElementById('connectionResult');
+            resultDiv.textContent = 'Testing...';
+            resultDiv.className = 'result';
+
+            try {
+                console.log('[Test] Testing connection to:', API_BASE_URL);
+                const response = await fetch(`${API_BASE_URL}/api/interview/test`);
+                console.log('[Test] Response status:', response.status);
+                
+                const data = await response.json();
+                console.log('[Test] Response data:', data);
+
+                resultDiv.textContent = 'SUCCESS!\n\n' + JSON.stringify(data, null, 2);
+                resultDiv.className = 'result success';
+            } catch (error) {
+                console.error('[Test] Error:', error);
+                resultDiv.textContent = 'ERROR!\n\n' + error.message;
+                resultDiv.className = 'result error';
+            }
+        }
+
+        async function testStartInterview() {
+            const username = document.getElementById('username').value;
+            const resultDiv = document.getElementById('startResult');
+            resultDiv.textContent = 'Starting interview...';
+            resultDiv.className = 'result';
+
+            try {
+                console.log('[Test] Starting interview for:', username);
+                const response = await fetch(`${API_BASE_URL}/api/interview/start`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ username })
+                });
+
+                console.log('[Test] Response status:', response.status);
+                
+                const responseText = await response.text();
+                console.log('[Test] Raw response:', responseText);
+
+                const data = JSON.parse(responseText);
+                console.log('[Test] Parsed data:', data);
+
+                if (response.ok) {
+                    resultDiv.textContent = 'SUCCESS!\n\n' + JSON.stringify(data, null, 2);
+                    resultDiv.className = 'result success';
+                } else {
+                    resultDiv.textContent = 'ERROR!\n\n' + JSON.stringify(data, null, 2);
+                    resultDiv.className = 'result error';
+                }
+            } catch (error) {
+                console.error('[Test] Error:', error);
+                resultDiv.textContent = 'ERROR!\n\n' + error.message + '\n\n' + error.stack;
+                resultDiv.className = 'result error';
+            }
+        }
+
+        // Auto-test connection on page load
+        window.addEventListener('load', () => {
+            console.log('[Test] Page loaded, API URL:', API_BASE_URL);
+        });
+    </script>
+</body>
+</html>

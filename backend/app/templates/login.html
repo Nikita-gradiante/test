@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - MySkillProfile</title>
+    <meta name="description" content="Login to your AI-powered skill assessment platform">
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&family=Lexend:wght@400;500;600;700&family=Roboto+Slab:wght@400;600;800&family=Roboto:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <link rel="stylesheet" href="/static/css/login.css">
+</head>
+
+<body>
+    <div class="login-container">
+        <!-- Header -->
+        <header class="login-header">
+            <div class="header-logo">
+                <img src="/static/images/thoughtfocus_logo.png" alt="ThoughtFocus Logo" class="logo-img" onclick="location.href='/'">
+            </div>
+            <h2 class="header-tagline">Discover Your Strengths. Shape Your Growth.</h2>
+            <div class="chat-icon-wrapper" onclick="window.open('https://wa.me/919521142112', '_blank')" style="cursor: pointer;" title="Chat with us on WhatsApp">
+                <svg class="chat-icon-svg" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="chatGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#22c55e" />
+                            <stop offset="35%" style="stop-color:#eab308" />
+                            <stop offset="65%" style="stop-color:#f97316" />
+                            <stop offset="100%" style="stop-color:#ef4444" />
+                        </linearGradient>
+                    </defs>
+                    <circle cx="20" cy="20" r="18" fill="url(#chatGradient)" />
+                    <path
+                        d="M12 15C12 13.3431 13.3431 12 15 12H25C26.6569 12 28 13.3431 28 15V21C28 22.6569 26.6569 24 25 24H18L14 28V24H15C13.3431 24 12 22.6569 12 21V15Z"
+                        fill="white" />
+                    <circle cx="16" cy="18" r="1.5" fill="#3b82f6" />
+                    <circle cx="20" cy="18" r="1.5" fill="#3b82f6" />
+                    <circle cx="24" cy="18" r="1.5" fill="#3b82f6" />
+                </svg>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="login-main">
+            <!-- Background Decorations -->
+            <div class="bg-decoration">
+                <svg class="chevron-decoration" viewBox="0 0 300 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M-50 400L150 200L-50 0" stroke="rgba(59, 130, 246, 0.3)" stroke-width="80" fill="none" />
+                    <path d="M0 400L200 200L0 0" stroke="rgba(59, 130, 246, 0.2)" stroke-width="60" fill="none" />
+                    <path d="M50 400L250 200L50 0" stroke="rgba(59, 130, 246, 0.1)" stroke-width="40" fill="none" />
+                </svg>
+            </div>
+
+            <!-- Left Branding -->
+            <section class="branding-section">
+                <h3 class="branding-title">GRADI: The Intelligence Engine<br>Behind Talent Growth</h3>
+                <div class="branding-divider"></div>
+
+                <p class="branding-text">
+                    Welcome to MySkillProfile — a space designed for reflection, growth, and professional advancement.
+                </p>
+                <p class="branding-text">
+                    This experience helps you better understand your strengths, uncover opportunities to expand your
+                    capabilities, and take an active role in your development journey.
+                </p>
+                <p class="branding-text">
+                    Sign in to explore your profile and move forward with clarity and confidence.
+                </p>
+
+                <div class="copyright">
+                    <span>© gradiante</span>
+                </div>
+            </section>
+
+            <!-- Right Login Form -->
+            <section class="login-form-section">
+                <div class="login-card">
+                    <form id="loginForm">
+                        <div class="form-fields">
+                            <div class="input-group">
+                                <input type="text" id="email" name="email" class="login-input" placeholder="User ID"
+                                    required>
+                            </div>
+
+                            <div class="input-group password-group">
+                                <input type="password" id="password" name="password" class="login-input"
+                                    placeholder="Password*" required>
+                                <button type="button" id="togglePassword" class="password-toggle">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                        stroke="rgba(255,255,255,0.6)" stroke-width="2">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                        <circle cx="12" cy="12" r="3"></circle>
+                                    </svg>
+                                </button>
+                            </div>
+
+            <div class="terms-container">
+                <input type="checkbox" id="agreeTerms" class="terms-checkbox" required>
+                <label for="agreeTerms" class="terms-label">
+                    I agree to the <a href="/terms-conditions" class="terms-link" target="_blank">terms and conditions</a>*
+                </label>
+            </div>
+
+            <button type="submit" id="loginBtn" class="login-btn">Login</button>
+
+            <div id="errorMessage" class="error-message hidden"></div>
+
+            <div class="login-links">
+                <a href="#" class="link-item" onclick="showContactHRModal(event, 'register')">Register</a>
+                <a href="#" class="link-item" onclick="showContactHRModal(event, 'forgot')">Forgot Passord?</a>
+            </div>
+                        </div>
+                    </form>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="login-footer">
+            <a href="/terms-conditions" class="footer-link" target="_blank">Terms & Conditions</a>
+        </footer>
+    </div>
+
+    <!-- Contact HR Modal -->
+    <div id="contactHRModal" class="modal-overlay" style="display: none;">
+        <div class="modal-card">
+            <div class="modal-icon">
+                <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="16" x2="12" y2="12"></line>
+                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                </svg>
+            </div>
+            <h3 class="modal-title" id="modalTitle">Registration Assistance</h3>
+            <p class="modal-message" id="modalMessage">
+                To register for a new account, please contact your HR department. They will assist you with the registration process and provide you with the necessary credentials.
+            </p>
+            <button class="modal-btn" onclick="closeContactHRModal()">Understood</button>
+        </div>
+    </div>
+
+    <script src="/static/js/utils.js"></script>
+    <script src="/static/js/auth.js?v=2"></script>
+    <script>
+        // Redirect if already logged in
+        Auth.redirectIfAuthenticated();
+
+        const form = document.getElementById('loginForm');
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+        const toggleBtn = document.getElementById('togglePassword');
+        const loginBtn = document.getElementById('loginBtn');
+        const errorDiv = document.getElementById('errorMessage');
+        const agreeTerms = document.getElementById('agreeTerms');
+
+        toggleBtn.addEventListener('click', () => {
+            const isPassword = passwordInput.type === 'password';
+            passwordInput.type = isPassword ? 'text' : 'password';
+            toggleBtn.innerHTML = isPassword
+                ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>`
+                : `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>`;
+        });
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!agreeTerms.checked) {
+                errorDiv.textContent = 'Please agree to the terms and conditions';
+                errorDiv.classList.remove('hidden');
+                return;
+            }
+            loginBtn.disabled = true;
+            loginBtn.innerHTML = '<span class="loader"></span>';
+            errorDiv.classList.add('hidden');
+            const result = await Auth.login(emailInput.value, passwordInput.value);
+            if (!result.success) {
+                errorDiv.textContent = result.error || 'Login failed. Please try again.';
+                errorDiv.classList.remove('hidden');
+                loginBtn.disabled = false;
+                loginBtn.textContent = 'Login';
+            }
+        });
+
+        // Show Contact HR Modal
+        function showContactHRModal(event, type) {
+            event.preventDefault();
+            const modal = document.getElementById('contactHRModal');
+            const title = document.getElementById('modalTitle');
+            const message = document.getElementById('modalMessage');
+            
+            if (type === 'register') {
+                title.textContent = 'Registration Assistance';
+                message.textContent = 'To register for a new account, please contact your HR department. They will assist you with the registration process and provide you with the necessary credentials.';
+            } else if (type === 'forgot') {
+                title.textContent = 'Password Reset Assistance';
+                message.textContent = 'If you have forgotten your password, please contact your HR department. They will help you reset your password and regain access to your account.';
+            }
+            
+            modal.style.display = 'flex';
+        }
+
+        // Close Contact HR Modal
+        function closeContactHRModal() {
+            document.getElementById('contactHRModal').style.display = 'none';
+        }
+
+        // Close modal on outside click
+        document.getElementById('contactHRModal')?.addEventListener('click', (e) => {
+            if (e.target.id === 'contactHRModal') {
+                closeContactHRModal();
+            }
+        });
+    </script>
+</body>
+
+</html>

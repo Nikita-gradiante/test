@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Check - MySkillProfile</title>
+    <meta name="description" content="System verification before assessment">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+
+<body style="background: var(--gray-50);">
+    <div class="min-h-screen flex flex-col items-center justify-center p-4">
+
+        <!-- Header Info -->
+        <div class="absolute" style="top: 1.5rem; left: 2rem; display: flex; align-items: center; gap: 0.5rem;">
+            <img src="/static/images/thoughtfocus_logo.png" alt="ThoughtFocus Logo" style="height: 40px;">
+            <span class="font-bold text-lg text-gray-900">MySkillProfile</span>
+        </div>
+        <div class="absolute" style="top: 1.5rem; right: 2rem; display: flex; align-items: center; gap: 0.5rem;">
+            <div style="width: 2rem; height: 2rem; border-radius: 9999px; background: #dbeafe;"></div>
+            <span class="font-medium text-sm text-gray-900" id="userName">User</span>
+        </div>
+
+        <!-- Main Card -->
+        <div class="container-sm text-center">
+            <h1 class="text-3xl font-bold mb-2 text-gray-900">System & Proctoring Check</h1>
+            <p class="text-gray-500 mb-8">Ensure you are clearly visible inside the frame</p>
+
+            <div class="card-lg">
+
+                <!-- Video Preview Area -->
+                <div class="video-preview video-preview-mirrored mb-8" style="height: 16rem;">
+                    <video id="videoPreview" autoplay playsinline muted style="display: none;"></video>
+                    <div id="errorMessage" class="text-red flex flex-col items-center" style="display: none;">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="8" x2="12" y2="12"></line>
+                            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                        </svg>
+                        <p class="text-sm font-semibold">Camera Access Denied</p>
+                        <p class="text-xs">Please enable permissions in your browser settings.</p>
+                    </div>
+                    <div id="cameraPlaceholder" class="video-badge">Ready for Generation</div>
+                </div>
+
+                <!-- Checklist -->
+                <div class="mb-10 mx-auto text-left"
+                    style="max-width: 16rem; display: flex; flex-direction: column; gap: 1.5rem;">
+
+                    <!-- Check 1: Camera -->
+                    <div class="flex items-center gap-4">
+                        <div class="check-circle check-circle-pending" id="cameraCircle">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"
+                                stroke-linecap="round" stroke-linejoin="round" style="display: none;" id="cameraCheck">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="font-bold text-sm text-gray-900">Camera Active</p>
+                            <p class="text-xs text-gray-400">Visual verification enabled</p>
+                        </div>
+                    </div>
+
+                    <!-- Check 2: Mic -->
+                    <div class="flex items-center gap-4">
+                        <div class="check-circle check-circle-pending" id="micCircle">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"
+                                stroke-linecap="round" stroke-linejoin="round" style="display: none;" id="micCheck">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="font-bold text-sm text-gray-900">Microphone Ready</p>
+                            <p class="text-xs text-gray-400">Audio capture enabled</p>
+                        </div>
+                    </div>
+
+                    <!-- Check 3: Connection -->
+                    <div class="flex items-center gap-4">
+                        <div class="check-circle check-circle-pending" id="connectionCircle">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"
+                                stroke-linecap="round" stroke-linejoin="round" style="display: none;"
+                                id="connectionCheck">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <div class="loader" id="connectionLoader" style="width: 1rem; height: 1rem; display: none;">
+                            </div>
+                        </div>
+                        <div>
+                            <p class="font-bold text-sm text-gray-900">Stable Connection</p>
+                            <p class="text-xs text-gray-400">Network latency check</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Action Area -->
+                <div class="border-t pt-6">
+                    <div id="loadingBar" class="progress-bar mb-4" style="display: none;">
+                        <div class="progress-bar-fill animate-pulse" style="width: 66%;"></div>
+                    </div>
+
+                    <p class="text-xs text-gray-400 mb-4">Generating custom datasets for TechCorp environment.</p>
+
+                    <div class="flex items-center justify-center gap-4">
+                        <button id="beginBtn" class="btn btn-blue" disabled onclick="location.href='/assessment/active'"
+                            style="padding: 0.75rem 2rem;">
+                            Begin Session
+                        </button>
+                        <a href="#" class="text-xs text-gray-400 underline">Need more help?</a>
+                    </div>
+
+                    <div class="flex justify-center gap-6 mt-6">
+                        <span class="status-indicator text-gray-400">
+                            <span class="status-dot" id="micDot"></span> Mic Active
+                        </span>
+                        <span class="status-indicator text-gray-400">
+                            <span class="status-dot" id="cameraDot"></span> Camera Active
+                        </span>
+                        <span class="status-indicator text-gray-400">
+                            <span class="status-dot" id="connectionDot"></span> Secure Connection
+                        </span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/utils.js"></script>
+    <script src="/static/js/auth.js"></script>
+    <script src="/static/js/proctoring.js"></script>
+    <script>
+        // Require employee authentication
+        if (!Auth.requireAuth(['employee'])) {
+            // Will redirect automatically
+        }
+
+        // Set user name
+        document.getElementById('userName').textContent = Auth.getUserName();
+
+        // DOM elements
+        const videoPreview = document.getElementById('videoPreview');
+        const errorMessage = document.getElementById('errorMessage');
+        const cameraPlaceholder = document.getElementById('cameraPlaceholder');
+        const beginBtn = document.getElementById('beginBtn');
+        const loadingBar = document.getElementById('loadingBar');
+
+        // Update UI based on status
+        function updateCheck(elementPrefix, success) {
+            const circle = document.getElementById(elementPrefix + 'Circle');
+            const check = document.getElementById(elementPrefix + 'Check');
+            const dot = document.getElementById(elementPrefix + 'Dot');
+
+            if (success) {
+                circle.className = 'check-circle check-circle-success';
+                check.style.display = 'block';
+                dot.className = 'status-dot status-dot-green';
+            }
+        }
+
+        // Run checks
+        async function runChecks() {
+            loadingBar.style.display = 'block';
+
+            // Camera check
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+                videoPreview.srcObject = stream;
+                videoPreview.style.display = 'block';
+                cameraPlaceholder.style.display = 'none';
+                updateCheck('camera', true);
+                updateCheck('mic', true);
+            } catch (err) {
+                errorMessage.style.display = 'flex';
+                cameraPlaceholder.style.display = 'none';
+            }
+
+            // Connection check
+            const connectionLoader = document.getElementById('connectionLoader');
+            connectionLoader.style.display = 'block';
+
+            setTimeout(() => {
+                if (navigator.onLine) {
+                    updateCheck('connection', true);
+                    connectionLoader.style.display = 'none';
+                    beginBtn.disabled = false;
+                }
+                loadingBar.style.display = 'none';
+            }, 1500);
+        }
+
+        runChecks();
+    </script>
+</body>
+
+</html>

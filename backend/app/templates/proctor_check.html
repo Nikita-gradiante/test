@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proctoring Check - MySkillProfile</title>
+    <meta name="description" content="System and proctoring verification before assessment">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+
+<body style="background: var(--gradient-page-bg);">
+    <div class="min-h-screen flex flex-col">
+
+        <!-- Header -->
+        <header class="header">
+            <div class="header-logo">
+                <img src="/static/images/thoughtfocus_logo.png" alt="ThoughtFocus Logo" style="height: 40px; margin-right: 10px;">
+                <h1 class="header-title">MySkillProfile</h1>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="flex items-center gap-2">
+                    <div
+                        style="width: 2rem; height: 2rem; border-radius: 9999px; background: var(--gradient-purple); display: flex; align-items: center; justify-content: center;">
+                        <span class="text-sm font-medium text-white" id="userInitial">U</span>
+                    </div>
+                    <span class="text-sm font-medium text-white" id="userName">User</span>
+                </div>
+                <button class="logout-btn" onclick="handleLogout()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                    Logout
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="container-md flex-1 py-8">
+
+            <!-- Back Button -->
+            <button onclick="location.href='/employee/dashboard'"
+                class="flex items-center gap-2 text-sm text-gray-500 mb-6 transition-colors" style="background: none;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+                Back to Dashboard
+            </button>
+
+            <!-- Title -->
+            <div class="text-center mb-8">
+                <h2 class="text-2xl font-bold text-gray-900 mb-2">System & Proctoring Check</h2>
+                <p class="text-gray-500 text-sm">Ensure you are clearly visible inside the frame</p>
+            </div>
+
+            <!-- Main Card -->
+            <div class="card-lg">
+
+                <!-- Camera Preview -->
+                <div class="video-preview video-preview-mirrored mb-6" id="videoContainer">
+                    <video id="videoPreview" autoplay playsinline muted style="display: none;"></video>
+                    <div id="cameraPlaceholder" class="flex flex-col items-center gap-3 text-gray-400">
+                        <div
+                            style="width: 5rem; height: 5rem; border-radius: 9999px; background: var(--gradient-primary); display: flex; align-items: center; justify-content: center;">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z">
+                                </path>
+                                <circle cx="12" cy="13" r="4"></circle>
+                            </svg>
+                        </div>
+                        <span class="badge badge-primary" id="cameraStatus">Ready for Proctoring</span>
+                    </div>
+                </div>
+
+                <!-- Checklist -->
+                <div class="mb-6" style="display: flex; flex-direction: column; gap: 1rem;">
+
+                    <!-- Camera Check -->
+                    <div class="check-item" id="cameraCheck">
+                        <div class="check-circle check-circle-pending" id="cameraCircle">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="display: none;"
+                                id="cameraCheckIcon">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="font-semibold text-gray-500" id="cameraLabel">Camera Active</span>
+                            <span class="text-xs text-blue ml-2" id="cameraMessage" style="display: none;"></span>
+                        </div>
+                    </div>
+
+                    <!-- Microphone Check -->
+                    <div class="check-item" id="micCheck">
+                        <div class="check-circle check-circle-pending" id="micCircle">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="display: none;"
+                                id="micCheckIcon">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="font-semibold text-gray-500" id="micLabel">Microphone Ready</span>
+                            <span class="text-xs text-blue ml-2" id="micMessage" style="display: none;"></span>
+                        </div>
+                    </div>
+
+                    <!-- Internet Check -->
+                    <div class="check-item" id="internetCheck">
+                        <div class="check-circle check-circle-pending" id="internetCircle">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="display: none;"
+                                id="internetCheckIcon">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="font-semibold text-gray-500" id="internetLabel">Stable Connection</span>
+                            <span class="text-xs text-blue ml-2" id="internetMessage" style="display: none;"></span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="mb-6">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-xs text-gray-500">Proctoring Check Progress</span>
+                        <span class="text-xs font-bold" style="color: var(--primary-light);" id="progressText">0%
+                            Complete</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-bar-fill" id="progressFill" style="width: 0%;"></div>
+                    </div>
+                </div>
+
+                <!-- Info Text -->
+                <p class="text-xs text-gray-400 text-center mb-6">
+                    Demanding system camera for TechCorp environment.
+                </p>
+
+                <!-- Buttons -->
+                <div class="flex gap-4 justify-center">
+                    <button id="beginBtn" class="btn btn-primary" disabled onclick="beginSession()"
+                        style="padding: 0.75rem 2rem;">
+                        Begin Session
+                    </button>
+                    <button class="text-sm text-gray-500" style="background: none; padding: 0.75rem 1.5rem;"
+                        onclick="location.href='/employee/dashboard'">
+                        Need more help?
+                    </button>
+                </div>
+
+                <!-- Footer Status Indicators -->
+                <div class="flex justify-center gap-6 mt-8 pt-6 border-t">
+                    <div class="status-indicator">
+                        <div class="status-dot" id="micStatusDot"></div>
+                        <span class="text-gray-500">Mic Active</span>
+                    </div>
+                    <div class="status-indicator">
+                        <div class="status-dot" id="cameraStatusDot"></div>
+                        <span class="text-gray-500">Camera Active</span>
+                    </div>
+                    <div class="status-indicator">
+                        <div class="status-dot" id="internetStatusDot"></div>
+                        <span class="text-gray-500">Secure Connection</span>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/js/utils.js"></script>
+    <script src="/static/js/auth.js"></script>
+    <script src="/static/js/proctoring.js"></script>
+    <script>
+        // Require employee authentication
+        if (!Auth.requireAuth(['employee'])) {
+            // Will redirect automatically
+        }
+
+        // Set user name
+        const userName = Auth.getUserName();
+        document.getElementById('userName').textContent = userName;
+        document.getElementById('userInitial').textContent = userName.charAt(0).toUpperCase();
+
+        // DOM Elements
+        const videoPreview = document.getElementById('videoPreview');
+        const cameraPlaceholder = document.getElementById('cameraPlaceholder');
+        const beginBtn = document.getElementById('beginBtn');
+
+        // Update UI based on proctoring status
+        function updateUI(status) {
+            // Camera
+            const cameraCircle = document.getElementById('cameraCircle');
+            const cameraCheckIcon = document.getElementById('cameraCheckIcon');
+            const cameraLabel = document.getElementById('cameraLabel');
+            const cameraStatusDot = document.getElementById('cameraStatusDot');
+
+            if (status.camera) {
+                cameraCircle.className = 'check-circle check-circle-success';
+                cameraCheckIcon.style.display = 'block';
+                cameraLabel.className = 'font-semibold text-gray-900';
+                cameraStatusDot.className = 'status-dot status-dot-green';
+            } else {
+                cameraStatusDot.className = 'status-dot status-dot-gray';
+            }
+
+            // Microphone
+            const micCircle = document.getElementById('micCircle');
+            const micCheckIcon = document.getElementById('micCheckIcon');
+            const micLabel = document.getElementById('micLabel');
+            const micStatusDot = document.getElementById('micStatusDot');
+
+            if (status.microphone) {
+                micCircle.className = 'check-circle check-circle-success';
+                micCheckIcon.style.display = 'block';
+                micLabel.className = 'font-semibold text-gray-900';
+                micStatusDot.className = 'status-dot status-dot-green';
+            } else {
+                micStatusDot.className = 'status-dot status-dot-gray';
+            }
+
+            // Internet
+            const internetCircle = document.getElementById('internetCircle');
+            const internetCheckIcon = document.getElementById('internetCheckIcon');
+            const internetLabel = document.getElementById('internetLabel');
+            const internetStatusDot = document.getElementById('internetStatusDot');
+
+            if (status.internet) {
+                internetCircle.className = 'check-circle check-circle-success';
+                internetCheckIcon.style.display = 'block';
+                internetLabel.className = 'font-semibold text-gray-900';
+                internetStatusDot.className = 'status-dot status-dot-green';
+            } else {
+                internetStatusDot.className = 'status-dot status-dot-gray';
+            }
+
+            // Progress
+            const progress = Proctoring.getProgress();
+            document.getElementById('progressFill').style.width = progress + '%';
+            document.getElementById('progressText').textContent = progress + '% Complete';
+
+            // Begin button
+            if (status.allPassed) {
+                beginBtn.disabled = false;
+            }
+        }
+
+        // Set up status change callback
+        Proctoring.onStatusChange(updateUI);
+
+        // Run checks on page load
+        async function runChecks() {
+            const results = await Proctoring.runAllChecks(videoPreview);
+
+            if (results.camera.success) {
+                videoPreview.style.display = 'block';
+                cameraPlaceholder.style.display = 'none';
+            }
+        }
+
+        // Begin session
+        function beginSession() {
+            if (Proctoring.allChecksPassed()) {
+                location.href = '/employee/interview';
+            }
+        }
+
+        // Handle logout
+        function handleLogout() {
+            Proctoring.stopAllTracks();
+            Auth.logout();
+        }
+
+        // Start checks
+        runChecks();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Study - Reading Time</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&family=Lexend:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/welcome.css">
+    <link rel="stylesheet" href="/static/css/casestudy.css">
+    <link rel="stylesheet" href="/static/css/modal.css">
+</head>
+
+<body>
+    <div class="welcome-container">
+        <!-- Header -->
+        <header class="welcome-header">
+            <div class="header-logo">
+                <img src="/static/images/thoughtfocus_logo.png" alt="ThoughtFocus Logo" class="logo-img">
+            </div>
+            <h2 class="header-greeting">Case Study - Reading Phase</h2>
+            <div class="header-right">
+                <!-- Logout removed during active phase -->
+                <!-- <div class="avatar-icon" onclick="window.open('https://wa.me/919521142112', '_blank')" style="cursor: pointer;" title="Chat with us on WhatsApp">
+                    <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="avatarGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#22c55e" />
+                                <stop offset="35%" style="stop-color:#eab308" />
+                                <stop offset="65%" style="stop-color:#f97316" />
+                                <stop offset="100%" style="stop-color:#ef4444" />
+                            </linearGradient>
+                        </defs>
+                        <circle cx="20" cy="20" r="18" fill="url(#avatarGradient)" />
+                        <circle cx="20" cy="16" r="6" fill="white" />
+                        <path d="M10 32c0-5.5 4.5-10 10-10s10 4.5 10 10" fill="white" />
+                    </svg>
+                </div> -->
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="casestudy-reading-container">
+            <!-- Timer -->
+            <div class="timer-display-top">
+                <div class="timer-content">
+                    <svg class="timer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    <span class="timer-text-large" id="readingTimer">15:00</span>
+                </div>
+            </div>
+
+            <!-- Case Study Document -->
+            <div class="case-document-container">
+                <div class="case-content" id="caseContent" style="height: 100%; padding: 0; overflow: hidden;">
+                    <iframe id="casePdfFrame" src="" width="100%" height="100%" style="border: none;">
+                        <p>Your browser does not support PDFs. <a href="#">Download the PDF</a>.</p>
+                    </iframe>
+                </div>
+            </div>
+
+            <!-- Note -->
+            <p class="note-text">You can continue viewing this case study document even during the case interaction</p>
+
+            <!-- Begin Button -->
+            <div class="begin-btn-container">
+                <button class="begin-btn" id="beginBtn" onclick="beginInteraction()">Begin Case Interaction</button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/static/js/utils.js"></script>
+    <script src="/static/js/auth.js"></script>
+    <script src="/static/js/modal.js"></script>
+    <script>
+        // Require authentication
+        if (!Auth.requireAuth(['employee'])) {
+            // Will redirect automatically
+        }
+
+        const username = Auth.getUserEmail();
+
+        // Load PDF
+        async function loadCaseStudyPdf() {
+            try {
+                const response = await fetch(`/api/casestudy/info/${username}`);
+                const data = await response.json();
+
+                if (response.ok && data.pdf_url) {
+                    document.getElementById('casePdfFrame').src = data.pdf_url;
+                } else {
+                    console.error('Failed to load PDF info:', data);
+                    // Fallback or error handling
+                    document.getElementById('casePdfFrame').innerHTML = '<p class="error-text">Failed to load case study document.</p>';
+                }
+            } catch (error) {
+                console.error('Error loading PDF info:', error);
+            }
+        }
+
+        let readingTimeLeft = 1 * 60; // 15 minutes in seconds
+        let timerInterval;
+
+        // Tab close handler managed by casestudy.js
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                readingTimeLeft--;
+
+                const minutes = Math.floor(readingTimeLeft / 60);
+                const seconds = readingTimeLeft % 60;
+                document.getElementById('readingTimer').textContent =
+                    `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+
+                if (readingTimeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    // Auto-start interaction when timer expires
+                    beginInteraction();
+                }
+            }, 1000);
+        }
+
+        function beginInteraction() {
+            clearInterval(timerInterval);
+            // Navigate to interaction page
+            window.location.href = '/casestudy/interaction';
+        }
+
+        // Prevent navigation
+        function preventNavigation() {
+            // Prevent back button navigation
+            history.pushState(null, null, location.href);
+            window.addEventListener('popstate', async (e) => {
+                history.pushState(null, null, location.href);
+
+                const confirmLeave = await CustomModal.confirm(
+                    'Your case study is in progress. Are you sure you want to leave?\n\nYour progress has been saved and you cannot re-attempt this phase.',
+                    'Leave Case Study?',
+                    'warning'
+                );
+
+                if (confirmLeave) {
+                    window.location.href = '/employee/dashboard';
+                }
+            });
+        }
+
+        // Start timer when page loads
+        window.addEventListener('DOMContentLoaded', () => {
+            loadCaseStudyPdf();
+            startTimer();
+            preventNavigation();
+        });
+    </script>
+</body>
+
+</html>

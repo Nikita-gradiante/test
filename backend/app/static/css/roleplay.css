@@ -1,0 +1,405 @@
+/* ============================================
+   RolePlay Page - Custom Stylesheet
+   Matches exact design from screenshots
+   ============================================ */
+
+/* --- Layout Wrappers --- */
+.roleplay-container-before,
+.roleplay-container-after {
+    display: flex;
+    gap: 2rem;
+    width: 100%;
+    /* max-width: 1400px; */
+    margin: 0 auto;
+    padding: 2rem;
+    height: calc(100vh - 80px);
+    /* Adjust for header */
+}
+
+/* --- Left Panel: Instructions --- */
+.instructions-panel {
+    flex: 0 0 400px;
+    background: transparent;
+    /* Transparent to show page gradient */
+    color: var(--white);
+    padding: 1em;
+    overflow-y: auto;
+}
+
+.instructions-heading {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: var(--white);
+    /* Light blue accent */
+    text-align: center;
+}
+
+.instructions-section {
+    margin-bottom: 2.5rem;
+}
+
+.instructions-section h4 {
+    font-family: var(--font-heading);
+    font-size: 1.125rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--white);
+    text-align: center;
+}
+
+.instructions-section ul {
+    list-style-type: disc;
+    padding-left: 1.5rem;
+    margin: 0;
+}
+
+.instructions-section li {
+    font-size: 1rem;
+    line-height: 1.6;
+    /* margin-bottom: 0.75rem; */
+    color: #e5e7eb;
+    /* Light gray text */
+}
+
+/* --- Right Panel: Role Details (Before Start) --- */
+.details-panel {
+    flex: 1;
+    background: transparent;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    position: relative;
+    color: var(--white);
+}
+
+.details-title {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    font-weight: 400;
+    color: var(--white);
+    text-align: center;
+    margin-bottom: 3rem;
+    letter-spacing: 1px;
+}
+
+.play-button-icon {
+    width: 60px;
+    height: 60px;
+    margin-right: 1.5rem;
+    float: left;
+    /* Align with text */
+}
+
+.play-button-icon .message-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.play-button-icon .message-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.details-intro {
+    font-size: 1.125rem;
+    color: var(--white);
+    margin-bottom: 1rem;
+    margin-top: 1rem;
+    line-height: 1.6;
+    display: flex;
+    align-items: flex-start;
+}
+
+.details-content {
+    flex: 1;
+    padding-left: 0;
+}
+
+.detail-item {
+    /* margin-bottom: 1rem; */
+    font-size: 1.125rem;
+}
+
+.detail-item strong {
+    font-weight: 700;
+    color: var(--white);
+    margin-right: 0.5rem;
+}
+
+.detail-item span {
+    color: var(--white);
+    font-weight: 400;
+}
+
+.detail-situation {
+    margin-top: 0.5rem;
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+
+.detail-situation strong {
+    display: block;
+    /* margin-bottom: 0.5rem; */
+    color: var(--white);
+}
+
+.detail-situation p {
+    color: var(--white);
+    /* font-style: italic; */
+    font-size: 1.125rem;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.detail-objective {
+    margin-top: 0.5rem;
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+
+.detail-objective strong {
+    display: block;
+    /* margin-bottom: 0.5rem; */
+    color: var(--white);
+}
+
+.detail-objective p {
+    color: var(--white);
+    font-size: 1.125rem;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Start Button */
+.start-button-wrapper {
+    text-align: center;
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.start-button {
+    background: #0688b9;
+    color: var(--white);
+    padding: 0.75rem 2.5rem;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.start-button:hover {
+    background: #1e40af;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(13, 148, 136, 0.4);
+}
+
+
+.footer-note {
+    text-align: center;
+    font-size: 1rem;
+    color: #9ca3af;
+    /* margin-top: 1rem; */
+}
+
+/* --- Left Panel After Start: Role Info --- */
+.roleplay-left-black {
+    flex: 0 0 350px;
+    background: transparent;
+    color: var(--white);
+    padding: 0;
+    overflow-y: auto;
+}
+
+.role-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.role-item-white strong {
+    display: block;
+    font-weight: 700;
+    /* margin-bottom: 0.25rem; */
+    color: var(--white);
+    font-size: 1.2em;
+}
+
+.role-item-white span {
+    color: #e5e7eb;
+    font-size: 1.2em;
+}
+
+.situation-white,
+.objective-white {
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+
+.situation-white p,
+.objective-white p {
+    color: #e5e7eb;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    /* font-style: italic; */
+}
+
+/* --- Right Panel After Start: Interaction --- */
+.roleplay-right-blue {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: transparent;
+    position: relative;
+    padding-top: 1rem;
+}
+
+.timer-bar-blue {
+    position: absolute;
+    top: -2rem;
+    right: 0;
+    background: transparent;
+    padding: 0;
+}
+
+.timer-content-blue {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--white);
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 400;
+}
+
+.qt-section {
+    margin-bottom: 1.5rem;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+}
+
+.qt-icon {
+    width: 60px;
+    height: 60px;
+    flex-shrink: 0;
+}
+
+.qt-icon circle {
+    stroke: #a855f7;
+    stroke-width: 2;
+}
+
+.qt-icon polygon {
+    fill: var(--white);
+}
+
+.qt-text {
+    flex: 1;
+    color: var(--white);
+    font-size: 1.25rem;
+    font-weight: 500;
+    padding-top: 0.5rem;
+}
+
+.qt-prefix {
+    color: #a855f7;
+    /* Purple accent */
+}
+
+/* Chat Input Area (The Light Blue Box) */
+.chat-input-container-blue {
+    flex: 1;
+    background: #bae6fd;
+    /* Light Blue Card */
+    border-radius: 12px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    margin-bottom: 1rem;
+    position: relative;
+}
+
+.input-wrapper-blue {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+}
+
+.chat-input-blue {
+    flex: 1;
+    width: 100%;
+    padding: 2rem;
+    border: none;
+    background: transparent;
+    font-family: var(--font-family);
+    font-size: 1.125rem;
+    color: #0c4a6e;
+    resize: none;
+}
+
+.chat-input-blue:focus {
+    outline: none;
+}
+
+.submit-btn-blue {
+    background: #0688b9;
+    color: var(--white);
+    padding: 0.75rem 2.5rem;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.submit-btn-blue:hover {
+    background: #1e40af;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(13, 148, 136, 0.4);
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 3px;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+
+    .roleplay-container-before,
+    .roleplay-container-after {
+        gap: 2rem;
+        padding: 1rem;
+        flex-direction: column;
+        height: auto;
+    }
+
+    .instructions-panel,
+    .roleplay-left-black {
+        flex: 0 0 auto;
+    }
+}

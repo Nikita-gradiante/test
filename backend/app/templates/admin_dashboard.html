@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - MySkillProfile</title>
+    <meta name="description" content="Admin portal for managing users and assessments">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+
+<body style="background: var(--gradient-page-bg);">
+    <div class="min-h-screen">
+
+        <!-- Header -->
+        <header class="header">
+            <div class="header-logo">
+                <img src="/static/images/thoughtfocus_logo.png" alt="ThoughtFocus Logo" style="height: 50px; margin-right: 15px;">
+                <div>
+                    <h1 class="header-title">MySkillProfile</h1>
+                    <p class="header-subtitle">Admin Portal</p>
+                </div>
+            </div>
+            <button class="logout-btn" onclick="Auth.logout()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                    <polyline points="16 17 21 12 16 7"></polyline>
+                    <line x1="21" y1="12" x2="9" y2="12"></line>
+                </svg>
+                Logout
+            </button>
+        </header>
+
+        <!-- Main Content -->
+        <main class="container py-12" style="max-width: 80rem;">
+
+            <!-- Welcome Section -->
+            <div class="mb-12">
+                <h2 class="text-3xl font-bold text-gray-900">Admin Dashboard</h2>
+                <p class="text-gray-500 mt-2">Manage users, assessments, and system settings</p>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-1 md-grid-cols-4 gap-6 mb-12">
+
+                <!-- Total Users -->
+                <div class="stat-card">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="stat-icon stat-icon-blue">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                        </div>
+                        <span class="stat-value">156</span>
+                    </div>
+                    <h3 class="stat-label">Total Users</h3>
+                    <p class="stat-sublabel">Active accounts</p>
+                </div>
+
+                <!-- HR Managers -->
+                <div class="stat-card">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="stat-icon stat-icon-purple">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="8.5" cy="7" r="4"></circle>
+                                <polyline points="17 11 19 13 23 9"></polyline>
+                            </svg>
+                        </div>
+                        <span class="stat-value">23</span>
+                    </div>
+                    <h3 class="stat-label">HR Managers</h3>
+                    <p class="stat-sublabel">Active HR users</p>
+                </div>
+
+                <!-- Employees -->
+                <div class="stat-card">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="stat-icon stat-icon-green">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                        </div>
+                        <span class="stat-value">133</span>
+                    </div>
+                    <h3 class="stat-label">Employees</h3>
+                    <p class="stat-sublabel">Total candidates</p>
+                </div>
+
+                <!-- Assessments -->
+                <div class="stat-card">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="stat-icon stat-icon-orange">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                                <line x1="16" y1="13" x2="8" y2="13"></line>
+                                <line x1="16" y1="17" x2="8" y2="17"></line>
+                            </svg>
+                        </div>
+                        <span class="stat-value">87</span>
+                    </div>
+                    <h3 class="stat-label">Assessments</h3>
+                    <p class="stat-sublabel">Completed this month</p>
+                </div>
+
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="card-lg">
+                <h3 class="font-bold text-lg text-gray-900 mb-6">Quick Actions</h3>
+                <div class="grid grid-cols-1 md-grid-cols-3 gap-4">
+                    <button class="btn btn-blue" style="padding: 1rem 1.5rem;">
+                        Create New User
+                    </button>
+                    <button class="btn btn-gray" style="padding: 1rem 1.5rem;">
+                        View All Users
+                    </button>
+                    <button class="btn btn-gray" style="padding: 1rem 1.5rem;">
+                        System Settings
+                    </button>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="/static/js/utils.js"></script>
+    <script src="/static/js/auth.js"></script>
+    <script>
+        // Require admin authentication
+        if (!Auth.requireAuth(['admin'])) {
+            // Will redirect automatically
+        }
+    </script>
+</body>
+
+</html>

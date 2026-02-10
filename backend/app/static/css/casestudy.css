@@ -1,0 +1,535 @@
+/* Case Study Intro Styles */
+.casestudy-main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 80px);
+    padding: 2rem 1rem;
+}
+
+.casestudy-container-intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    max-width: 1400px;
+    width: 100%;
+    padding: 2rem;
+}
+
+/* Left Panel - Instructions (Transparent) */
+.instructions-panel-transparent {
+    background: transparent;
+    border-radius: 16px;
+    padding: 2rem;
+}
+
+.instructions-heading-white {
+    color: white;
+    font-family: 'Lexend', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-bottom: 2rem;
+    line-height: 1.4;
+}
+
+.instructions-section-white {
+    margin-bottom: 2rem;
+    color: white;
+}
+
+.instructions-section-white h4 {
+    font-family: 'Lexend', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    /* margin-bottom: 1rem; */
+    color: white;
+}
+
+.instructions-section-white ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.instructions-section-white li {
+    font-family: 'Heebo', sans-serif;
+    font-size: 1rem;
+    line-height: 1.8;
+    /* margin-bottom: 0.8rem; */
+    padding-left: 1.5rem;
+    position: relative;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.instructions-section-white li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: white;
+    font-weight: bold;
+}
+
+/* Right Panel - Welcome (Blue) */
+.welcome-panel-blue {
+    background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+    border-radius: 16px;
+    padding: 3rem 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.play-icon-large {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 2rem;
+}
+
+.play-icon-large .message-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.play-icon-large .message-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.welcome-text {
+    font-family: 'Lexend', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #0c4a6e;
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+}
+
+.instruction-text {
+    font-family: 'Heebo', sans-serif;
+    font-size: 1rem;
+    color: #075985;
+    margin-bottom: 1rem;
+    line-height: 1.6;
+}
+
+.start-button-center {
+    margin-top: 2rem;
+}
+
+.start-btn-blue {
+    background: #0688b9;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 1rem 3rem;
+    font-family: 'Lexend', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(14, 165, 233, 0.3);
+}
+
+.start-btn-blue:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(14, 165, 233, 0.4);
+}
+
+.start-btn-blue:active {
+    transform: translateY(0);
+}
+
+/* Reading Page Styles */
+.casestudy-reading-container {
+    /* max-width: 1200px;
+    margin: 2rem auto; */
+    padding: 1rem;
+}
+
+.timer-display-top {
+    text-align: right;
+    /* margin-bottom: 1rem; */
+    /* padding: 1rem 1.5rem; */
+}
+
+.timer-content {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--white);
+    font-family: 'Lexend', sans-serif;
+    font-size: 1.125rem;
+    font-weight: 600;
+}
+
+.timer-icon {
+    width: 24px;
+    height: 24px;
+    stroke: white;
+}
+
+.timer-text-large {
+    font-family: 'Lexend', sans-serif;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: white;
+}
+
+.case-document-container {
+    background: white;
+    border-radius: 16px;
+    padding: 2rem;
+    margin-bottom: 0.5rem;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    height: 80vh;
+    width: 80%;
+    margin-left: 10%;
+    overflow-y: auto;
+}
+
+.case-content {
+    font-family: 'Heebo', sans-serif;
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #1e293b;
+}
+
+.case-content h3 {
+    font-family: 'Lexend', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #0f172a;
+    margin-top: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.note-text {
+    font-family: 'Heebo', sans-serif;
+    font-size: 0.95rem;
+    color: white;
+    text-align: center;
+    margin-bottom: 1.5rem;
+    font-style: italic;
+}
+
+.begin-btn-container {
+    text-align: center;
+}
+
+.begin-btn {
+    background: #0688b9;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 1rem 3rem;
+    font-family: 'Lexend', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(14, 165, 233, 0.3);
+}
+
+.begin-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(14, 165, 233, 0.4);
+}
+
+.begin-btn:active {
+    transform: translateY(0);
+}
+
+.begin-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Interaction Page Styles */
+.casestudy-interaction-wrapper {
+    display: grid;
+    grid-template-columns: 500px 1fr;
+    height: calc(100vh - 100px);
+    gap: 0;
+    margin: 1rem;
+}
+
+.case-left-panel {
+    background: white;
+    border-radius: 16px 0 0 16px;
+    padding: 1.5rem;
+    overflow-y: auto;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.chat-right-panel {
+    background: transparent;
+    border-radius: 0 16px 16px 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.interaction-timer {
+    text-align: right;
+    margin-bottom: 0;
+    padding: 1rem 1.5rem;
+}
+
+.timer-content-interaction {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--white);
+    font-family: 'Lexend', sans-serif;
+    font-size: 1.125rem;
+    font-weight: 600;
+}
+
+.timer-label {
+    display: none;
+}
+
+.timer-value {
+    font-family: 'Lexend', sans-serif;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: white;
+}
+
+.chat-area {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.chat-message {
+    display: flex;
+    gap: 0.75rem;
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.chat-message.ai {
+    align-items: flex-start;
+}
+
+.chat-message.user {
+    align-items: flex-start;
+    flex-direction: row-reverse;
+    margin-left: auto;
+    max-width: 80%;
+}
+
+.chat-message .message-avatar {
+    width: 60px;
+    height: 60px;
+    min-width: 60px;
+    border-radius: 50%;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.chat-message .message-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.message-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.user-message .message-content {
+    align-items: flex-end;
+}
+
+.message-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.message-sender {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.message-text {
+    background: transparent;
+    padding: 0.875rem 1.125rem;
+    border-radius: 12px;
+    font-size: 1.2rem;
+    line-height: 1.5;
+    color: white;
+    max-width: 100%;
+    word-wrap: break-word;
+}
+
+.user-message .message-text {
+    background: rgba(224, 231, 255, 0.2);
+    color: white;
+}
+
+.ai-message .message-text {
+    background: transparent;
+}
+
+.answer-section {
+    /* background: rgba(255, 255, 255, 0.15); */
+    backdrop-filter: blur(10px);
+    padding: 1rem 1.5rem;
+    border-radius: 0;
+}
+
+.answer-label {
+    font-family: 'Lexend', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.answer-input {
+    width: 100%;
+    min-height: 100px;
+    /* border: 2px solid rgba(255, 255, 255, 0.3); */
+    background: #9fe0f8;
+    color: #050531;
+    border-radius: 8px;
+    padding: 0.75rem;
+    font-family: 'Heebo', sans-serif;
+    font-size: 1.2rem;
+    resize: vertical;
+    transition: border-color 0.3s ease;
+}
+
+.submit-btn {
+    background: #0688b9;
+    color: var(--white);
+    padding: 0.875rem 1.5rem;
+    border: none;
+    border-radius: 12px;
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.submit-btn:hover {
+    background: #1e40af;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+}
+
+.submit-btn:disabled {
+    background: #9ca3af;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .casestudy-container-intro {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .casestudy-interaction-wrapper {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+    }
+
+    .case-left-panel {
+        border-radius: 16px 16px 0 0;
+        max-height: 300px;
+    }
+
+    .chat-right-panel {
+        border-radius: 0 0 16px 16px;
+    }
+}
+
+/* Security Warning Overlay */
+.security-warning {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(239, 68, 68, 0.95);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.warning-content {
+    background: white;
+    padding: 3rem;
+    border-radius: 16px;
+    max-width: 500px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.warning-content h2 {
+    font-family: 'Lexend', sans-serif;
+    color: #dc2626;
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+.warning-content p {
+    font-family: 'Heebo', sans-serif;
+    color: #1e293b;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+}
+
+.warning-content button {
+    background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 1rem 2.5rem;
+    font-family: 'Lexend', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.warning-content button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(220, 38, 38, 0.4);
+}

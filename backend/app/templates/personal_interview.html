@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Interview - MySkillProfile</title>
+    <meta name="description" content="Your Personal Interview">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&family=Lexend:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/welcome.css">
+    <link rel="stylesheet" href="/static/css/interview.css">
+    <link rel="stylesheet" href="/static/css/modal.css">
+</head>
+
+<body>
+    <div class="welcome-container">
+        <!-- Header -->
+        <header class="welcome-header">
+            <div class="header-logo">
+                <img src="/static/images/thoughtfocus_logo.png" alt="ThoughtFocus Logo" class="logo-img">
+            </div>
+            <h2 class="header-greeting">Your Personal Interview</h2>
+            <div class="header-right">
+                <!-- Logout removed during active phase -->
+                <!-- <div class="avatar-icon" onclick="window.open('https://wa.me/919521142112', '_blank')" style="cursor: pointer;" title="Chat with us on WhatsApp">
+                    <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="avatarGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#22c55e" />
+                                <stop offset="35%" style="stop-color:#eab308" />
+                                <stop offset="65%" style="stop-color:#f97316" />
+                                <stop offset="100%" style="stop-color:#ef4444" />
+                            </linearGradient>
+                        </defs>
+                        <circle cx="20" cy="20" r="18" fill="url(#avatarGradient)" />
+                        <circle cx="20" cy="16" r="6" fill="white" />
+                        <path d="M10 32c0-5.5 4.5-10 10-10s10 4.5 10 10" fill="white" />
+                    </svg>
+                </div> -->
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="interview-main">
+            <div class="interview-container">
+                <!-- Left Panel - Instructions -->
+                <div class="interview-left">
+                    <div class="instructions-card">
+                        <h3 class="instructions-title">Instructions (30 mins)</h3>
+                        <div class="instructions-content">
+                            <p class="instruction-text">
+                                This session is a structured professional conversation designed to understand your
+                                experiences, perspectives, and approach to workplace situations.
+                            </p>
+                            <h4 class="section-heading">What to Expect</h4>
+                            <ul class="instruction-list">
+                                <li>The interview will be conducted by an AI assessor and will last approximately 30
+                                    minutes.</li>
+                                <li>You may be asked to share examples from your professional experience and describe
+                                    how you approach responsibilities, challenges, and collaboration.</li>
+                                <li>There are no trick questions — the goal is to encourage an open and authentic
+                                    discussion.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Panel - Chat Interface -->
+                <div class="interview-right">
+                    <!-- Timer -->
+                    <div class="timer-bar">
+                        <div class="timer-content">
+                            <svg class="timer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                            <span id="timer">6:00</span>
+                        </div>
+                    </div>
+
+                    <!-- Chat Messages -->
+                    <div class="chat-container" id="chatContainer">
+                        <div class="chat-messages" id="chatMessages">
+                            <!-- Messages will be added here dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Input Area -->
+                    <div class="chat-input-container">
+                        <div class="input-wrapper">
+                            <textarea id="userInput" class="chat-input" placeholder="Raghav, type your response here"
+                                rows="6" disabled></textarea>
+                            <!-- <button id="sendBtn" class="send-btn" disabled onclick="Interview.sendAnswer()">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                                </svg>
+                            </button> -->
+                        </div>
+                        <button id="submitBtn" class="submit-btn"
+                            onclick="Interview.submitAndNext()">
+                            Submit & Next
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/static/js/utils.js"></script>
+    <script src="/static/js/auth.js"></script>
+    <script src="/static/js/modal.js"></script>
+    <script src="/static/js/interview.js?v=10"></script>
+    <script>
+        // Require authentication
+        if (!Auth.requireAuth(['employee'])) {
+            // Will redirect automatically
+        }
+
+        // Initialize interview
+        const userName = Auth.getUserName() || 'User';
+        document.getElementById('userInput').placeholder = `${userName}, type your response here`;
+
+        // Auto-start interview when Interview module is initialized
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('[Page] DOM loaded, initializing Interview module...');
+            
+            if (typeof Interview !== 'undefined') {
+                // Initialize the Interview module first
+                Interview.init();
+                console.log('[Page] Interview module initialized');
+                
+                // Then start the interview automatically
+                setTimeout(() => {
+                    console.log('[Page] Starting interview automatically...');
+                    Interview.startInterview();
+                }, 500);
+            } else {
+                console.error('[Page] Interview object not found!');
+                CustomModal.error('Interview module not loaded. Please refresh the page.', 'Loading Error');
+            }
+        });
+
+        // Navigation handling is done inside Interview.preventNavigation()
+    </script>
+</body>
+
+</html>

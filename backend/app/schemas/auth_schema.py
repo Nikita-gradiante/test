@@ -11,6 +11,7 @@ class LoginResponse(BaseModel):
     access_token: str
     token_type: str
     role: str
+    first_name: Optional[str] = None
 
 # NEW: User Creation Schema (Used by Admin & HR)
 class UserCreate(BaseModel):

@@ -1,0 +1,92 @@
+PDF VECTORIZATION SCRIPT - QUICK START GUIDE
+==============================================
+
+STEP 1: Place your PDF in the uploads folder
+----------------------------------------------
+Example:
+    backend/uploads/deloitte_case_study.pdf
+    backend/uploads/my_document.pdf
+
+
+STEP 2: Run the vectorization script
+--------------------------------------
+Open terminal/PowerShell in the backend folder and run:
+
+    python vectorize_pdf.py uploads/deloitte_case_study.pdf
+
+Or run without arguments for interactive mode:
+
+    python vectorize_pdf.py
+    Enter PDF file path: uploads/deloitte_case_study.pdf
+
+
+STEP 3: Check the output
+-------------------------
+The script will create a vector index in:
+    backend/vector_indexes/deloitte_case_study/
+        ├── index.faiss
+        └── index.pkl
+
+You'll see output like:
+    ================================================================================
+    PDF VECTORIZATION PROCESS
+    ================================================================================
+
+    [1/6] Reading PDF file: uploads/deloitte_case_study.pdf
+          Total pages: 15
+          Page 1: 1250 characters extracted
+          Page 2: 1180 characters extracted
+          ...
+          Total text extracted: 18750 characters
+
+    [2/6] Splitting text into chunks...
+          Chunk size: 300
+          Chunk overlap: 100
+          Initial chunks created: 150
+
+    [3/6] Cleaning chunks (handling oversized chunks)...
+          Final chunks after cleaning: 150
+          Average chunk size: 285.3 characters
+          Min chunk size: 120 characters
+          Max chunk size: 300 characters
+
+    [4/6] Preparing vector index folder...
+          Output folder: vector_indexes/deloitte_case_study
+          Folder created/verified successfully
+
+    [5/6] Initializing embedding model...
+          Model: text-embedding-3-small
+          Embedding model initialized successfully
+
+    [6/6] Creating FAISS vector store...
+          Processing 150 chunks...
+          Vector store created successfully
+          Vector store saved to: vector_indexes/deloitte_case_study
+
+    ================================================================================
+    SUCCESS!
+    ================================================================================
+    Vector store created and saved successfully!
+
+    PDF: deloitte_case_study.pdf
+    Chunks: 150
+    Output: vector_indexes/deloitte_case_study
+    ================================================================================
+
+    ✅ VECTORIZATION COMPLETED SUCCESSFULLY
+
+
+TROUBLESHOOTING
+----------------
+If you get import errors, install required packages:
+    pip install PyPDF2 langchain langchain-openai langchain-community faiss-cpu openai
+
+If you get API errors, check your OpenAI API key in vectorize_pdf.py
+
+
+NOTES
+-----
+- Each PDF is processed independently
+- Vector indexes are stored in separate folders by PDF filename
+- Re-running the same PDF will overwrite the existing vector index
+- The script uses the same embedding model as gradinate_chatbot
