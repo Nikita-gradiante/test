@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roleplay - MySkillProfile</title>
+    <meta name="description" content="AI-powered roleplay assessment">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+
+<body style="background: var(--gradient-page-bg);">
+    <div class="min-h-screen flex flex-col">
+
+        <!-- Header -->
+        <header class="header" style="padding: 0.75rem 1.5rem;">
+            <div class="flex items-center gap-4">
+                <button onclick="location.href='/employee/dashboard'" class="text-white"
+                    style="opacity: 0.7; background: none;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="19" y1="12" x2="5" y2="12"></line>
+                        <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                </button>
+                <div>
+                    <p class="text-xs font-medium uppercase tracking-wider" style="color: rgba(147, 197, 253, 0.8);">
+                        MySkillProfile</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <h1 class="text-white font-bold text-lg tracking-wide">PHASE 3 : ITERATIVE CASE STUDY</h1>
+                <span class="badge badge-progress">In Progress</span>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <div class="text-right">
+                    <p class="text-xs" style="color: rgba(147, 197, 253, 0.8);">Time Remaining</p>
+                    <p class="text-white font-bold text-lg" id="timerDisplay">14:05</p>
+                </div>
+                <button class="logout-btn" onclick="endSession()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                    End Session
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col container-lg py-6">
+
+            <!-- Persona Card -->
+            <div class="card-lg mb-6">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-4">
+                        <!-- Avatar -->
+                        <div id="personaAvatar"
+                            style="width: 3.5rem; height: 3.5rem; border-radius: 9999px; background: linear-gradient(135deg, #6b7280 0%, #9ca3af 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 1.25rem; font-weight: 700;">
+                            AR
+                        </div>
+                        <div>
+                            <h2 class="text-gray-900 font-bold text-lg" id="personaName">Alex Rivera</h2>
+                            <p class="text-gray-500 text-sm" id="personaRole">Senior Product Manager</p>
+                        </div>
+                    </div>
+
+                    <!-- Progress -->
+                    <div class="text-right">
+                        <p class="text-gray-500 text-xs mb-2">Assessment Progress</p>
+                        <div class="flex items-center gap-2">
+                            <div class="progress-bar progress-bar-sm" style="width: 8rem;">
+                                <div class="progress-bar-fill" id="progressFill" style="width: 20%;"></div>
+                            </div>
+                            <span class="text-xs text-gray-600 font-medium" id="progressText">1/5</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Container -->
+            <div class="card-lg flex-1 mb-4 overflow-y-auto" id="chatContainer"
+                style="min-height: 350px; max-height: 450px;">
+                <div class="chat-container" id="messages">
+                    <!-- Messages will be added here -->
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="card-lg">
+                <div class="flex items-center gap-3">
+                    <input type="text" id="messageInput" class="input-field flex-1" placeholder="Type your response...">
+                    <button id="sendBtn" class="btn"
+                        style="padding: 0.75rem 1.5rem; background: var(--gradient-blue-light); color: white;" disabled>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Status Indicators -->
+                <div class="flex items-center justify-center gap-8 mt-4 pt-3 border-t">
+                    <div class="status-indicator">
+                        <div class="status-dot status-dot-green"></div>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--gray-500)"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                            <line x1="12" y1="19" x2="12" y2="23"></line>
+                            <line x1="8" y1="23" x2="16" y2="23"></line>
+                        </svg>
+                        <span class="text-xs text-gray-500">Mic Active</span>
+                    </div>
+                    <div class="status-indicator">
+                        <div class="status-dot status-dot-green"></div>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--gray-500)"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z">
+                            </path>
+                            <circle cx="12" cy="13" r="4"></circle>
+                        </svg>
+                        <span class="text-xs text-gray-500">Camera Active</span>
+                    </div>
+                    <div class="status-indicator">
+                        <div class="status-dot status-dot-green"></div>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--gray-500)"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        </svg>
+                        <span class="text-xs text-gray-500">Secure Connection</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/utils.js"></script>
+    <script src="/static/js/auth.js"></script>
+    <script src="/static/js/roleplay.js"></script>
+    <script>
+        // Require employee authentication
+        if (!Auth.requireAuth(['employee'])) {
+            // Will redirect automatically
+        }
+
+        // DOM Elements
+        const messagesContainer = document.getElementById('messages');
+        const messageInput = document.getElementById('messageInput');
+        const sendBtn = document.getElementById('sendBtn');
+        const timerDisplay = document.getElementById('timerDisplay');
+        const progressFill = document.getElementById('progressFill');
+        const progressText = document.getElementById('progressText');
+        const chatContainer = document.getElementById('chatContainer');
+
+        // Initialize roleplay manager
+        const roleplay = new RoleplayManager();
+
+        // Add message to UI
+        function addMessageToUI(message) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `chat-message chat-message-${message.sender}`;
+
+            const indicator = document.createElement('div');
+            indicator.className = 'chat-indicator';
+            indicator.style.background = message.sender === 'user' ? '#4aa8ff' : '#9ca3af';
+
+            const bubble = document.createElement('div');
+            bubble.className = `chat-bubble chat-bubble-${message.sender}`;
+            bubble.innerHTML = `<p class="text-sm">${message.text}</p>`;
+
+            if (message.sender === 'persona') {
+                messageDiv.appendChild(indicator);
+                messageDiv.appendChild(bubble);
+            } else {
+                messageDiv.appendChild(bubble);
+                messageDiv.appendChild(indicator);
+            }
+
+            messagesContainer.appendChild(messageDiv);
+
+            // Scroll to bottom
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+
+        // Set up callbacks
+        roleplay.onMessageAdd(addMessageToUI);
+
+        roleplay.onTimerUpdate((time) => {
+            timerDisplay.textContent = Utils.formatTime(time);
+        });
+
+        roleplay.onProgressUpdate((progress) => {
+            progressFill.style.width = progress.percentage + '%';
+            progressText.textContent = `${progress.current}/${progress.total}`;
+        });
+
+        roleplay.onRoleplayEnd(() => {
+            messageInput.disabled = true;
+            sendBtn.disabled = true;
+            Utils.showToast('Roleplay session completed!', 'success');
+        });
+
+        // Send message
+        function sendMessage() {
+            const text = messageInput.value.trim();
+            if (text) {
+                roleplay.sendMessage(text);
+                messageInput.value = '';
+                sendBtn.disabled = true;
+            }
+        }
+
+        // Event listeners
+        messageInput.addEventListener('input', () => {
+            sendBtn.disabled = !messageInput.value.trim();
+        });
+
+        messageInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        });
+
+        sendBtn.addEventListener('click', sendMessage);
+
+        // End session
+        function endSession() {
+            roleplay.destroy();
+            Auth.logout();
+        }
+
+        // Initialize
+        roleplay.initialize();
+    </script>
+</body>
+
+</html>

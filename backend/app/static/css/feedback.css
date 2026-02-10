@@ -1,0 +1,191 @@
+/* ============================================
+   Feedback Page - Stylesheet
+   ============================================ */
+
+/* --- Feedback Main Layout --- */
+.feedback-main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.feedback-container {
+    display: flex;
+    gap: 2rem;
+    width: 100%;
+    max-width: 1200px;
+    align-items: center;
+}
+
+/* --- Left Panel (Celebration Image) --- */
+.feedback-left {
+    flex: 0 0 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.celebration-image {
+    width: 100%;
+    height: 400px;
+    background: linear-gradient(135deg, #fbbf24 0%, #f97316 50%, #ef4444 100%);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.celebration-icon {
+    font-size: 5rem;
+    text-align: center;
+    animation: celebrate 2s ease-in-out infinite;
+}
+
+@keyframes celebrate {
+    0%, 100% {
+        transform: scale(1) rotate(0deg);
+    }
+    25% {
+        transform: scale(1.1) rotate(-5deg);
+    }
+    50% {
+        transform: scale(1.05) rotate(5deg);
+    }
+    75% {
+        transform: scale(1.1) rotate(-5deg);
+    }
+}
+
+/* --- Right Panel (Feedback Form) --- */
+.feedback-right {
+    flex: 1;
+}
+
+.feedback-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 2.5rem;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.feedback-title {
+    font-family: var(--font-heading);
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: #1e3a5f;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.feedback-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.feedback-textarea {
+    width: 100%;
+    padding: 1.25rem;
+    border: 2px solid #d1d5db;
+    border-radius: 12px;
+    font-family: var(--font-family);
+    font-size: 1rem;
+    resize: vertical;
+    min-height: 200px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.feedback-textarea:focus {
+    border-color: var(--teal-primary);
+}
+
+.feedback-textarea::placeholder {
+    color: #9ca3af;
+}
+
+.submit-feedback-btn {
+    width: 100%;
+    background: #4f46e5;
+    color: var(--white);
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 12px;
+    font-family: var(--font-heading);
+    font-size: 1.125rem;
+    font-weight: 600;
+    cursor: pointer !important;
+    transition: all 0.2s;
+    position: relative;
+    z-index: 10;
+    pointer-events: auto !important;
+}
+
+.submit-feedback-btn:hover:not(:disabled) {
+    background: #4338ca;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(79, 70, 229, 0.4);
+}
+
+.submit-feedback-btn:disabled {
+    background: #9ca3af;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 1024px) {
+    .feedback-container {
+        flex-direction: column;
+    }
+
+    .feedback-left {
+        flex: 0 0 auto;
+        width: 100%;
+    }
+
+    .celebration-image {
+        height: 300px;
+    }
+
+    .feedback-card {
+        padding: 2rem;
+    }
+
+    .feedback-title {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .feedback-main {
+        padding: 1rem;
+    }
+
+    .celebration-image {
+        height: 200px;
+    }
+
+    .celebration-icon {
+        font-size: 3rem;
+    }
+
+    .feedback-card {
+        padding: 1.5rem;
+    }
+
+    .feedback-title {
+        font-size: 1.25rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .feedback-textarea {
+        min-height: 150px;
+        padding: 1rem;
+    }
+}

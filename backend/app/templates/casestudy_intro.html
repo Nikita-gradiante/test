@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Study - MySkillProfile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&family=Lexend:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/welcome.css">
+    <link rel="stylesheet" href="/static/css/casestudy.css">
+    <link rel="stylesheet" href="/static/css/modal.css">
+</head>
+
+<body>
+    <div class="welcome-container">
+        <!-- Header -->
+        <header class="welcome-header">
+            <div class="header-logo">
+                <img src="/static/images/thoughtfocus_logo.png" alt="ThoughtFocus Logo" class="logo-img">
+            </div>
+            <h2 class="header-greeting">Case Study Simulation</h2>
+            <div class="header-right">
+                <!-- Logout removed during active phase -->
+                <!-- <div class="avatar-icon" onclick="window.open('https://wa.me/919521142112', '_blank')" style="cursor: pointer;" title="Chat with us on WhatsApp">
+                    <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="avatarGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#22c55e" />
+                                <stop offset="35%" style="stop-color:#eab308" />
+                                <stop offset="65%" style="stop-color:#f97316" />
+                                <stop offset="100%" style="stop-color:#ef4444" />
+                            </linearGradient>
+                        </defs>
+                        <circle cx="20" cy="20" r="18" fill="url(#avatarGradient)" />
+                        <circle cx="20" cy="16" r="6" fill="white" />
+                        <path d="M10 32c0-5.5 4.5-10 10-10s10 4.5 10 10" fill="white" />
+                    </svg>
+                </div> -->
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="casestudy-main">
+            <div class="casestudy-container-intro">
+                <!-- Left Panel - Instructions (Transparent) -->
+                <div class="instructions-panel-transparent">
+                    <h3 class="instructions-heading-white">Instructions (15 mins for Reading<br>& 30 mins for Interaction)</h3>
+                    
+                    <div class="instructions-section-white">
+                        <h4>What to Expect</h4>
+                        <ul>
+                            <li>You will be presented with a business scenario to review and discuss.</li>
+                            <li>You may be asked to explain how you interpret the case, identify critical priorities, evaluate options, and recommend a course of action.</li>
+                            <li>There are no hidden details — focus on your thought process and reasoning — there is no single "correct" answer.</li>
+                        </ul>
+                    </div>
+
+                    <div class="instructions-section-white">
+                        <h4>How to Approach It</h4>
+                        <ul>
+                            <li>Take a moment to organize your thoughts before responding.</li>
+                            <li>Communicate your assumptions and explain the rationale behind your recommendations.</li>
+                            <li>Consider practical, well-balanced solutions while demonstrating clarity and structure.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Right Panel - Welcome Message -->
+                <div class="welcome-panel-blue">
+                    <div class="play-icon-large">
+                        <div class="message-avatar">
+                            <img src="/static/images/7.png" alt="AI Avatar" />
+                        </div>
+                    </div>
+
+                    <p class="welcome-text">Hi <span id="userName">Raghav</span>, welcome back. Great work on the interview. This is the case study round.</p>
+
+                    <p class="instruction-text">I will present a case study and you have 15 mins to read before we begin with our discussion on the case.</p>
+
+                    <p class="instruction-text">Please click on the Start button when you are ready.</p>
+
+                    <div class="start-button-center">
+                        <button class="start-btn-blue" onclick="startCaseStudy()">Start</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/static/js/utils.js"></script>
+    <script src="/static/js/auth.js"></script>
+    <script src="/static/js/modal.js"></script>
+    <script>
+        // Require authentication
+        if (!Auth.requireAuth(['employee'])) {
+            // Will redirect automatically
+        }
+
+        // Set username
+        const userName = Auth.getUserName() || 'User';
+        document.getElementById('userName').textContent = userName;
+
+        // Check if phase already completed
+        async function checkPhaseStatus() {
+            const username = Auth.getUserEmail();
+            try {
+                const response = await fetch('/auth/phase-status', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username })
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    const phaseCompleted = data.phase_completed || 0;
+                    
+                    // Check if already completed
+                    if (phaseCompleted >= 2) {
+                        await CustomModal.warning('You have already attempted this phase.', 'Already Completed');
+                        window.location.href = '/employee/dashboard';
+                        return;
+                    }
+                    
+                    // Check if phase 1 is completed (prerequisite)
+                    if (phaseCompleted < 1) {
+                        await CustomModal.warning('Please complete the Personal Interview first.', 'Phase Locked');
+                        window.location.href = '/employee/dashboard';
+                        return;
+                    }
+                }
+            } catch (error) {
+                console.error('Error checking phase status:', error);
+            }
+        }
+
+        // Prevent navigation
+        function preventNavigation() {
+            // Prevent back button navigation
+            history.pushState(null, null, location.href);
+            window.addEventListener('popstate', async (e) => {
+                history.pushState(null, null, location.href);
+                
+                const confirmLeave = await CustomModal.confirm(
+                    'Your case study is in progress. Are you sure you want to leave?\n\nYour progress has been saved and you cannot re-attempt this phase.',
+                    'Leave Case Study?',
+                    'warning'
+                );
+                
+                if (confirmLeave) {
+                    window.location.href = '/employee/dashboard';
+                }
+            });
+        }
+
+        // Initialize
+        window.addEventListener('DOMContentLoaded', () => {
+            checkPhaseStatus();
+            preventNavigation();
+        });
+
+        function startCaseStudy() {
+            // Navigate to reading page
+            window.location.href = '/casestudy/reading';
+        }
+    </script>
+</body>
+
+</html>

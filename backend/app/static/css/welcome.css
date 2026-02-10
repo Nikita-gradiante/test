@@ -1,0 +1,414 @@
+/* ============================================
+   Welcome Page - Stylesheet
+   ============================================ */
+
+/* --- CSS Variables --- */
+:root {
+    --gradient-bg:linear-gradient(135deg, #1a1a4e 0%, #2d2d8a 50%, #4a4aff 100%);
+    --white: #ffffff;
+    --text-dark: #1f2937;
+    --text-gray: #4b5563;
+    --teal-primary: #0d9488;
+    --teal-hover: #0f766e;
+    --font-family: 'Heebo', Arial, sans-serif;
+    --font-heading: 'Lexend', sans-serif;
+}
+
+/* --- Reset & Base --- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    font-family: var(--font-family);
+    font-weight: 400;
+    line-height: 1.6;
+    color: var(--white);
+    background: var(--gradient-bg);
+}
+
+/* --- Main Layout --- */
+.welcome-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background: var(--gradient-bg);
+}
+
+/* --- Header --- */
+.welcome-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 2rem;
+    background: linear-gradient(135deg, #1a1a4e 0%, #2d2d8a 50%, #4a4aff 100%);
+    position: relative;
+    z-index: 10;
+}
+
+.header-logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo-img {
+    height: 36px;
+    width: auto;
+    cursor: pointer;
+    object-fit: contain;
+}
+
+.header-greeting {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-style: normal;
+    font-family: "Heebo";
+    font-weight: 500;
+    letter-spacing: 1.8px;
+    color: var(--white);
+    white-space: nowrap;
+    margin: 0;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.logout-btn {
+    background: #e74c3c;
+    color: var(--white);
+    padding: 0.5rem 1.25rem;
+    border: none;
+    border-radius: 12px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.logout-btn:hover {
+    background: #c0392b;
+}
+
+.avatar-icon {
+    width: 36px;
+    height: 36px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.avatar-icon:hover {
+    transform: scale(1.1);
+}
+
+.avatar-icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* --- Main Content --- */
+.welcome-main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 1rem 1rem;
+}
+
+/* --- Welcome Card --- */
+.welcome-card {
+    background: #eae7f3;
+    border-radius: 16px;
+    display: flex;
+    /* max-width: 1100px; */
+    width: 100%;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.card-left {
+    flex: 1;
+    padding: 2rem 2.5rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-title {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #1e3a5f;
+    margin-bottom: 1.25rem;
+    text-align: center;
+}
+
+.card-content {
+    flex: 1;
+}
+
+.card-content p {
+    font-size: 1.1rem;
+    color: var(--text-gray);
+    margin-bottom: 1rem;
+    line-height: 1.7;
+}
+
+.card-content p:last-of-type {
+    margin-bottom: 1rem;
+}
+
+.signature {
+    margin-top: 0.5rem;
+}
+
+.signature p {
+    font-size: 1.1rem;
+    color: var(--text-gray);
+    margin-bottom: 0.25rem;
+}
+
+.signature-name {
+    font-weight: 600;
+    color: var(--text-dark) !important;
+}
+
+.button-container {
+    display: flex;
+    justify-content: center;
+    /* margin-top: 1.5rem; */
+}
+
+.lets-go-btn {
+    background: #0688b9;
+    color: var(--white);
+    padding: 0.75rem 2.5rem;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.lets-go-btn:hover {
+    background: #1e40af;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(13, 148, 136, 0.4);
+}
+
+/* --- Right Image Section --- */
+.card-right {
+    width: 55vh;;
+    min-height: 400px;
+    background: #eae7f3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.hero-image {
+    width: 100%;
+    height: 100%;
+    padding: 1rem;
+    padding-bottom: 3rem;
+    border-radius: 2rem;
+    object-fit: cover;
+}
+
+.image-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.8);
+    text-align: center;
+    padding: 2rem;
+}
+
+.image-placeholder svg {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 1rem;
+    opacity: 0.6;
+}
+
+.image-placeholder span {
+    font-size: 0.875rem;
+    opacity: 0.8;
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 900px) {
+    .welcome-main {
+        padding: 1rem 1rem;
+    }
+
+    .welcome-card {
+        flex-direction: column;
+    }
+
+    .card-right {
+        width: 100%;
+        min-height: 250px;
+        order: -1;
+    }
+
+    .card-left {
+        padding: 1.5rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .welcome-header {
+        padding: 0.5rem 1rem;
+    }
+
+    .logo-img {
+        height: 28px;
+    }
+
+    .header-greeting {
+        display: none;
+    }
+
+    .avatar-icon {
+        width: 30px;
+        height: 30px;
+    }
+
+    .welcome-main {
+        padding: 1rem;
+    }
+
+    .card-title {
+        font-size: 1.25rem;
+    }
+
+    .card-content p {
+        font-size: 1.1rem;
+    }
+
+    .card-right {
+        min-height: 180px;
+    }
+}
+
+/* --- Instructions Page Specifics --- */
+.instructions-layout {
+    flex-direction: row;
+    /* Default direction is row, but we want to be explicit */
+}
+
+.card-image-left {
+    width: 380px;
+    background: #eae7f3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+}
+
+.card-content-right {
+    flex: 1;
+    padding: 2rem 3rem;
+    display: flex;
+    flex-direction: column;
+    background: #eae7f3;
+    /* Light purple tint from design */
+}
+
+.instructions-title {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #1e3a5f;
+    text-align: center;
+}
+
+.section-title {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #1e3a5f;
+    margin-bottom: 1.25rem;
+    text-align: center;
+    /* margin: 1.5rem 0 0.75rem; */
+}
+
+.instruction-intro {
+    /* margin-bottom: 0.75rem; */
+    font-size: 1.1rem;
+    color: var(--text-gray);
+    line-height: 1.7;
+}
+
+.instruction-list {
+    list-style-type: disc;
+    padding-left: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.instruction-list li {
+    font-size: 1.1rem;
+    color: var(--text-gray);
+    line-height: 1.7;
+    /* margin-bottom: 0.5rem; */
+}
+
+.footer-note {
+    font-size: 1.1rem;
+    color: var(--text-gray);
+    line-height: 1.7;
+    /* margin-top: 1rem; */
+    margin-bottom: 1.2rem;
+}
+
+.proceed-btn {
+    background: #0688b9;
+    color: var(--white);
+    padding: 0.75rem 2.5rem;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.proceed-btn:hover {
+    background: #1e40af;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(13, 148, 136, 0.4);
+}
+
+/* Responsive adjustments for reversed layout */
+@media (max-width: 900px) {
+    .instructions-layout {
+        flex-direction: column;
+    }
+
+    .card-image-left {
+        width: 100%;
+        min-height: 200px;
+        order: -1;
+        /* Image first on mobile */
+    }
+
+    .card-content-right {
+        padding: 1.5rem;
+    }
+}
